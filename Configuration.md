@@ -22,35 +22,6 @@ Notifiers
 ===============
 Notification settings are set up per-notifier. These are expected to be in the configuration file as the import path of the notifier. These MUST exist for each enabled notifier that expects them or heartbeat will have trouble when it attempts to handle events.
 
-PushBullet
----------------
-Settings should be in the section heartbeat.notifiers.pushbullet. The module currently only expects a list of API keys for the service.
-
-    heartbeat.notifiers.pushbullet:
-        api_keys:
-            - api key 1
-            - api key 2
-
-Blinkstick
----------------
-Settings should be in the section heartbeat.notifiers.blinkstick. The module expects a blinkstick serial number and the colors (in hex) to use for different types of alerts. The colors are in hex, and must have an octothorpe (#) at the front of them which means they must be quoted.
-
-    heartbeat.notifiers.blinkstick:
-        serial: serial number of the blinkstick to poke
-        warning_color: the hex color to use for warnings
-        okay_color: the hex color to use for all-clear.
-
 Monitoring
 ================
 Configuration of monitors is basically the same as for notifiers. Once again, these must exist in order for heartbeat to work properly if the enabled monitors expect to find settings.
-
-SMART monitoring
-----------------
-Requires smartctl to be installed and available. This will throw an alert if any smartctl command fails or contains a warning. The monitor expects to find a list of drives to check.
-
-    heartbeat.hwmonitors.smartctl:
-        drives:
-            - /dev/sda
-            - /dev/sdb
-
-
