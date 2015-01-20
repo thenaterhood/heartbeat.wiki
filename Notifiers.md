@@ -36,7 +36,7 @@ It requires no special configuration.
 
 Dweet.io (dweetio.dweet)
 ---------------
-Dweet.io is, to use their words "twitter for devices". This module creates a dweet for each event for each device. The dweets can be pulled on dweet using the device name <wan ip address>.<hostname>. This module creates **public** dweets so don't use it for anything requiring security. The full import path of this module is heartbeat.notifications.dweetio.dweet.
+Dweet.io is, to use their words "twitter for devices". This module creates a dweet for each event for each device. The dweets can be pulled on dweet using the device name [wan ip address].[hostname]. This module creates **public** dweets so don't use it for anything requiring security. The full import path of this module is heartbeat.notifications.dweetio.dweet.
 
 It requires no special configuration.
 
