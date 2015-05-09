@@ -45,15 +45,3 @@ Standard out (stdout.PrintOutput)
 _Deprecated: Python's logging utilities will print verbose information, including events, to stdout._
 
 This is primarily for debugging. It prints the event to standard out in the terminal. It requires no special configuration. 
-
-Creating Notifiers
-===============
-Notifiers can be created by throwing the script containing the notifier class into src/heartbeat/notifications. Notifiers must extend from the Notifier class found in src/heartbeat/notifications/__init__.py (import using the path heartbeat.notifications.Notifier).
-
-Depending on your needs, you may be able to get away with only implementing the run method.
-
-When heartbeat is first started, it will instantiate your notifier if added to the notifiers list in the configuration file. It will not pass it any arguments. Your constructor should leave your notifier in a ready-to-run state.
-
-When heartbeat generates Events it will call the load method, passing the event instance as the only parameter. You can process this event (at a minimum, you will likely want to save it or some of its contents to a class property) but should not actually perform handling of it. Your now-loaded notification will then be added to a Queue and heartbeat will call the run() method and wait for it to complete when resources are available.
-
-Notifications are allowed to be stateful, as the class instance will not be destroyed between events. You can choose to make use of this, for example to maintain the correct color of a blinkstick LED, or you can opt instead to be relatively stateless.
