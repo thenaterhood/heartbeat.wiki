@@ -1,5 +1,25 @@
 Basics
 ==============
+## Current versions (2.4.0+)
+See [Migrate from heartbeat.yml](Migrate-heartbeat.yml) for details on how to migrate configuration from older versions to the current setup. See [Creating a custom config for your module](Creating-a-custom-config-for-your-module) for additional lower-level information.
+
+Heartbeat has a collection of configuration files located at /etc/heartbeat. These are yaml files with a .conf extension, so be sure to follow standard yaml syntax.
+
+The basic (minimum required) files are below. The collection of configuration files may include additional files required by other heartbeat modules such as additional notifiers or monitors. Files are namespaced when loaded and will not conflict.
+
+### /etc/heartbeat/heartbeat.conf
+The main configuration options for heartbeat itself. Documentation for these options can be found in comments in the file, which is well-documented.
+
+### /etc/heartbeat/notifying.conf
+Configuration for notifiers. Some notifiers may use their own configuration file, particularly if they have a lot of configurable options.
+
+### /etc/heartbeat/monitoring.conf
+Configuration for monitors. Some monitors may use their own configuration file, particularly if they have a lot of configurable options.
+
+
+## Versions below 2.4.0
+See [Migrate from heartbeat.yml](Migrate-heartbeat.yml) for details on how to migrate configuration from older versions to the current setup. It is **recommended** that you upgrade to the new format.
+
 Heartbeat's configuration file can be located at /etc/heartbeat.yml. This is a yaml file, so be sure to follow the appropriate syntax.
 
 The basic options will be installed with the file. These are:
