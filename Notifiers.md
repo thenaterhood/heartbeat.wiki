@@ -7,9 +7,9 @@ Provided Notifiers
 
 PushBullet (pushbullet.pushbullet)
 --------------
-Settings should be in the section heartbeat.notifiers.pushbullet. The module currently only expects a list of API keys for the service. The full import path of this module is heartbeat.notifications.pushbullet.pushbullet.
+Settings should be in the section heartbeat.notifiers.pushbullet (versions below 2.4.0) or in /etc/heartbeat/notifying.conf in the section "pushbullet" (versions 2.4.0 and up). The module currently only expects a list of API keys for the service. The full import path of this module is heartbeat.notifications.pushbullet.pushbullet.
 
-    heartbeat.notifiers.pushbullet:
+    pushbullet:
         api_keys:
             - api key 1
             - api key 2
@@ -19,7 +19,7 @@ In addition to the configuration option, this requires the python package for pu
 Blinkstick (blinkstickled.BlinkStickColor)
 --------------
 
-Settings should be in the section heartbeat.notifiers.blinkstick. The module expects a blinkstick serial number and the colors (in hex) to use for different types of alerts. The colors are in hex, and must have an octothorpe (#) at the front of them which means they must be quoted. The full import path of this module is heartbeat.notifications.blinkstick.BlinkStickColor.
+Settings should be in the section heartbeat.notifiers.blinkstick (versions below 2.4.0) or in /etc/heartbeat/notifying.conf section "blinkstick" (versions 2.4.0 and up). The module expects a blinkstick serial number and the colors (in hex) to use for different types of alerts. The colors are in hex, and must have an octothorpe (#) at the front of them which means they must be quoted. The full import path of this module is heartbeat.notifications.blinkstick.BlinkStickColor.
 
     heartbeat.notifiers.blinkstick:
         serial: serial number of the blinkstick to poke
@@ -32,7 +32,7 @@ Histamine (histamine.Histamine)
 ---------------
 Histamine is a heartbeat module that will accept Events, serialize them, and pass them over the network. They can be received by anything configured to find and accept the broadcasts. The use for this is to run a centralized server for handling events which will dispatch notifications for each event received. This can be useful in order to avoid repeatedly configuring a notifier such as say, PushBullet on individual machines. The full import path of this module is heartbeat.notifications.histamine.Histamine.
 
-It requires no special configuration.
+It requires no special configuration, but will observe the destination settings if a monitoring server is configured.
 
 Dweet.io (dweetio.dweet)
 ---------------
@@ -42,6 +42,8 @@ It requires no special configuration.
 
 Standard out (stdout.PrintOutput)
 ---------------
+_Deprecated: Python's logging utilities will print verbose information, including events, to stdout._
+
 This is primarily for debugging. It prints the event to standard out in the terminal. It requires no special configuration. 
 
 Creating Notifiers
