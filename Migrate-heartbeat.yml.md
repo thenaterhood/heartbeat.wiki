@@ -1,4 +1,4 @@
-Migrating to the new configuration API from heartbeat.yml
+Migrating to the new configuration API from heartbeat.yml (heartbeat v2.4.0+)
 -----------------------
 
 ## Why?
