@@ -1,4 +1,4 @@
-Creating a custom module configuration
+Creating a custom module configuration (heartbeat v2.4.0+)
 -----------------
 
 Often, you will want to add the ability to configure your module. If you only have a handful of options, you might be okay with placing them in the /etc/heartbeat/[notifying|monitoring].conf files. Alternatively, it may be cleaner with more options to create a dedicated configuration.
