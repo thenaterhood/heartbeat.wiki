@@ -1,0 +1,65 @@
+Building Plugins
+--------------------
+See also: [Creating a custom config for your module](Creating-a-custom-config-for-your-module). You may also place any settings for your module in /etc/heartbeat/notifying.conf or /etc/heartbeat/monitoring.conf (depending which of those your module is) rather than creating a custom config. Do **not** use dot-based namespacing for your configuration options (e.g. don't make an option called 'YourModule.something.setting'. See the previous link for more information.
+
+Heartbeat is based around plugins which are external modules that communicate with heartbeat to provide functionality. Plugins can produce Events, subscribe to Events, or both.
+
+# Heartbeat v2.6.0 and newer
+
+## Building a Plugin
+Heartbeat plugins are class-based and must inherit from `heartbeat.plugin.Plugin`, which requires two methods to be implemented (there are stub methods in the Plugin class which return empty dictionaries).
+
+### get_subscriptions
+`get_subscriptions` is a method that should return a dictionary of the Event topics you would like your plugin to subscribe to, mapped to a callback method in your plugin class. Plugin classes are instantiated by heartbeat so you are not required to use static methods (though you may, if you prefer). Heartbeat will use this dictionary to subscribe your plugin to different event Topics (outlined further down).
+
+Heartbeat expects the dictionary returned to either be empty, in which case your plugin will not receive any Events, or to look something like the following structure:
+
+```
+dict(
+    heartbeat.platform.Topics.INFO: self.info_callback,
+    heartbeat.platform.Topics.WARNING: self.warning_callback
+)
+```
+
+When notifying your Plugin of a new Event of a given type, heartbeat will call the methods you've provided with the Event as the only parameter and add the call to a threadpool. Your plugin should handle calls relatively quickly but as these are made asynchronously, you may take some time to process them. Just be aware that due to the asynchronous nature of heartbeat, you may receive multiple events in quick succession or out of order.
+
+### get_producers
+Plugins can produce events, which Heartbeat will route to handlers automatically. Producers can be either periodic (heartbeat will call your method periodically) or realtime (heartbeat will run your method once and expect it to run indefinitely).
+
+The get_producers method will be called once and should map a type (`heartbeat.monitoring.MonitorType`) to a method in your plugin class. When heartbeat is ready to call your method, either to start it initially or to query it periodically, it will pass a callable method as a parameter which you will call using an Event as a parameter when you need to pass an Event back to heartbeat. If you return an empty dictionary, heartbeat will not register your plugin for producing Events. Your dictionary should resemble the following:
+
+```
+dict(
+    heartbeat.monitoring.MonitorType.REALTIME: self.realtime_method,
+    heartbeat.monitoring.MonitorType.PERIODIC: self.periodic_method
+)
+```
+
+## Endnotes
+Your plugin may hold a state, but be aware that Heartbeat handles events asynchronously and therefore may send your plugin events in fast succession.
+
+For examples on how to build Plugins, look in the heartbeat.pluggable package.
+
+You may create a module that contains multiple plugin classes. Although Heartbeat will automatically register plugins when they are imported, it will ignore ones that do not have a corresponding entry in the configuration file. Your plugin can be enabled by adding it to the configuration file using the full class path (e.g. `heartbeat.pluggable.network.ip.LANIp`). It does not need to be packaged with Heartbeat itself and may reside elsewhere.
+
+# Heartbeat v2.5.2 and older
+
+## Creating Notifiers
+
+Notifiers can be created by throwing the script containing the notifier class into src/heartbeat/notifications. Notifiers must extend from the Notifier class found in src/heartbeat/notifications/__init__.py (import using the path heartbeat.notifications.Notifier).
+
+Depending on your needs, you may be able to get away with only implementing the run method.
+
+When heartbeat is first started, it will instantiate your notifier if added to the notifiers list in the configuration file. It will not pass it any arguments. Your constructor should leave your notifier in a ready-to-run state.
+
+When heartbeat generates Events it will call the load method, passing the event instance as the only parameter. You can process this event (at a minimum, you will likely want to save it or some of its contents to a class property) but should not actually perform handling of it. Your now-loaded notification will then be added to a Queue and heartbeat will call the run() method and wait for it to complete when resources are available.
+
+Notifications are allowed to be stateful, as the class instance will not be destroyed between events. You can choose to make use of this, for example to maintain the correct color of a blinkstick LED, or you can opt instead to be relatively stateless.
+
+## Creating monitors
+
+Monitors monitor specific elements of the system and generate Events. Monitors can either be periodic (they will not be run continuously) or they can run in realtime (they are allowed to run and generate events continuously). All monitors must extend from Monitor class found in src/heartbeat/monitoring/__init__.py (import using the path heartbeat.monitoring.Monitor).
+
+In order to create a realtime monitor, simply set the "realtime" attribute to True in the constructor. Your monitor will be started once and will not be subject to the restrictions on other monitors.
+
+When your monitor is instantiated, it should be in a "ready to run" state and should NOT launch itself on instantiation. Heartbeat will call the "run" method when it intends for your monitor to run. No parameters will be passed. If your monitor is realtime, the run method will be called exactly once at the launch of the program and will not be called again. If your monitor is not realtime, heartbeat will call the "run" method periodically, with the expectation that the method will execute to completion and will not continue to run.
