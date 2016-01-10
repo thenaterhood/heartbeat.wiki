@@ -1,40 +1,31 @@
-Automated Install
+Installing through Python
 =============
-Heartbeat can be installed using the pre-build Arch (pacman) package provided with releases. This package will install heartbeat as well as the associated service files and configuration data. After downloading the .tar.xz file for the release, simply run
+This should work on any platform Python runs on, in theory.
 
-    sudo pacman -U /path/to/file.tar.xz.
+First, install Python for your platform. Heartbeat supports Python 3.2+.
 
-You can upgrade using the same procedure.
+Clone the repository or download the archive of the version you want to install. Uncompress it if need be. Open a shell and navigate to the uncompressed files, which should include a `setup.py` file.
 
-If you're not on Arch or a derivative, you should be able to either convert the package, or install using the Makefile install target, using the following steps:
+Run `[sudo] python setup.py install`. Python will install Heartbeat.
 
-    make [INIT_SYSTEM=systemd]
-    make install [[PRESERVE_CFG=yes] INSTALL_PATH=/]
+If you're on a Unix-based system, you may need to move the installed configuration files to the proper location. These are located in the `dist/_etc` directory which can be found alongside the `setup.py` file. The contents should be moved to `/etc`.
 
-The flags listed are:
-* INIT_SYSTEM: The init system to build for. This can be either systemd (the default, no need to specify) or sysvinit.
-* PRESERVE_CFG: Preserve an existing configuration file for heartbeat rather than overwriting it. Default is no.
-* INSTALL_PATH: Specify an install path. Default is /.
+[Jump to Post Installation](#post-installation)
 
+Installing through the Windows installer
+==============
+Heartbeat has experimental support for Windows. You can install it with the procedure above or with the provided Windows installer. The provided installer will not install Heartbeat's dependencies for you, so you will need to install them manually through pip. You can find these by opening the `setup.py` file in the install_requires array near the top.
 
+A Windows installation of Heartbeat has a different configuration file location, dependent on your Python install.
 
-Manual Install
-=============
+[Jump to Post Installation](#post-installation)
 
-Heartbeat is a python application, so the majority of building and installing can be done using Python's setuptools. This is as simple as running the setup.py script as
-
-    python3 setup.py [--prefix=<install_path>]
-
-This will install the main application as well as the startheart script into /bin (or /usr/bin), and the configuration file into /etc.
-
-Depending on your needs, this may be all you need, as heartbeat's modules can now be imported in other scripts.
-
-If you intend to use heartbeat with your init system (systemd or sysvinit) you will also need to copy the appropriate service/initscript into the correct location.
-
-You may need to correct the permissions on the startheart script, but you should otherwise be good to go. Some versions of debian (Raspbian) running Python 3.2 don't reliably have the python directory in the system path, so you may need to edit the startheart script and manually append it.
-
-Heartbeat depends on python3-yaml (or the equivalent package for your distribution).
+Installing Plugins
+==============
+Heartbeat plugins may have additional dependencies external to Heartbeat itself. These should be installed based on the documentation provided by the plugin. Plugins that are not provided with Heartbeat will likely install via their own packages according to their own documentation.
 
 Post-installation
 =============
-Heartbeat comes with an extremely basic configuration out of the box that you will likely want to customize to your needs. See the instructions on the Configuration page.
+Heartbeat comes with an extremely basic configuration and set of plugins out of the box that you will likely want to customize to your needs. See the instructions on the Configuration page.
+
+Heartbeat is packaged with a small collection of plugins which includes but isn't limited to: Pushbullet integration, Dweet.io, gsmartcontrol, LAN and WAN IP monitoring, and others.
