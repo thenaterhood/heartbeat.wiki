@@ -1,5 +1,25 @@
 Basics
 =============
+Heartbeat is a plugin-based system. Plugins developed for Heartbeat do not need to be part of the Heartbeat package. Heartbeat itself provides a small collection of premade plugins based around server monitoring and
+notification needs.
+
+Plugins can be enabled individually in the main Heartbeat configuration file.
+
+# Packaged Plugins (v2.8.0 and newer)
+* `heartbeat.pluggable.pushbullet.NotePush`: Pushes information as a PushBullet note, to one or more accounts.
+* `heartbeat.pluggable.dweetio.Dweet`: Sends a public dweet
+* `heartbeat.pluggable.blinkstick.Color`: Changes the color of a BlinkStick module based on warnings.
+* `heartbeat.pluggable.dyndns.UrlPull`: Pulls a configurable URL when the WAN IP address changes.
+* `heartbeat.pluggable.histamine.Sender`: Sends a Heartbeat event to the network and allows other Heartbeat servers to receive it.
+* `heartbeat.pluggable.disks.SMARTMonitor`: Runs a SMART check on a configurable list of drives and sends a warning event if one reports back with problems (requires smartctl)
+* `heartbeat.pluggable.heartbeat.Monitor`: Listens for Heartbeats produced by Heartbeat on the network and sends an event if a new one appears or a known one vanishes.
+* `heartbeat.pluggable.histamine.Listener`: Listens for Heartbeat events sent over the network by the histamine.Sender plugin and forwards them through the local instance.
+* `heartbeat.pluggable.network.WANIp`: Monitors the WAN IP address and sends an event when it changes.
+* `heartbeat.pluggable.network.LANIp`: Monitors the LAN IP address and sends an event when it changes.
+
+_Note: Many of these plugins require configuration. Instructions are provided in the plugin source code._
+
+# Heartbeat v2.5.2 and older (deprecated versions)
 Heartbeat will push Events to notifiers as they happen. They extend from the same interface, and are instantiated when heartbeat starts up. They can be stateful as they will not be destroyed between accepting events (they will not persist between sessions, unless they are built specifically to do so).
 
 Provided Notifiers
