@@ -3,7 +3,7 @@ Basics
 ## Heartbeat v2.7.0+
 Heartbeat stores its configuration files in /etc/heartbeat/ on Linux and in your Python directory on Windows in ProgramData\Settings\Heartbeat. At a minimum, Heartbeat requires a heartbeat.conf file, which is documented within the file itself.
 
-Plugins can be enabled by adding them to the plugins array in the configuration file. Plugins may use their own configuration files stored in the same directory, which will be documented by the particular plugin they pertain to. A list of provided plugins is available [here](../Packaged-Plugins).
+Plugins can be enabled by adding them to the plugins array in the configuration file. Plugins may use their own configuration files stored in the same directory, which will be documented by the particular plugin they pertain to. A list of provided plugins is available [here](Packaged-Plugins).
 
 ## Heartbeat v2.4.0 to v2.6.0 (deprecated versions)
 See [Migrate from heartbeat.yml](Migrate-heartbeat.yml) for details on how to migrate configuration from older versions to the current setup. See [Creating a custom config for your module](Creating-a-custom-config-for-your-module) for additional lower-level information.
