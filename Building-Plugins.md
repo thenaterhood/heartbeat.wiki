@@ -44,6 +44,17 @@ You may create a module that contains multiple plugin classes. Although Heartbea
 
 # Heartbeat v2.5.2 and older
 
+## Porting a Plugin to a modern version
+Heartbeat has a new architecture for plugins (notifiers and monitors, for v2.5.2 and older). The new architecture is already in use, but scaffolding has been added to allow legacy versions of plugins to continue to function on newer versions of Heartbeat. This scaffolding will be removed in a future version as part of a collection of API-breaking changes for the next major version.
+
+If you've developed your plugin according to these instructions, porting should not be a big deal. You will need to change your class to inherit from `heartbeat.plugin.Plugin` and implement one or two new methods. These methods are used by Heartbeat to determine what categories of Events your Plugin will receive, and how it will be handled (realtime or periodic, for monitors). Most likely, your class will only need minor modifications.
+
+To port your notifier, your class will only need minor changes. To preserve the same behaviour, you should subscribe to three event topics; INFO, WARNING, and DEBUG. These do not require dedicated methods, although you may wish to create dedicated methods so you don't need to check the type of each event. After implementing the get_subscriptions method and changing your parent class from Notifier to Plugin, you should be good to go.
+
+To port your monitor, your class will need a few more changes. Heartbeat will no longer instantiate your monitor by passing a callback (no parameters will be passed). You will need to implement the get_producers method, which will define whether Heartbeat will handle your monitor as a realtime or periodic monitor. Your method to call your monitor will need to be updated to accept the callback parameter. Finally, you will need to change your parent class from Monitor to Plugin, then you should be good to go.
+
+For both cases, you will enable your plugin by adding the FULL class path to the main configuration file in the plugins array. Heartbeat will automatically load your class. You are no longer required to drop your class in either the heartbeat.monitoring or heartbeat.notifications packages.
+
 ## Creating Notifiers
 
 Notifiers can be created by throwing the script containing the notifier class into src/heartbeat/notifications. Notifiers must extend from the Notifier class found in src/heartbeat/notifications/__init__.py (import using the path heartbeat.notifications.Notifier).
