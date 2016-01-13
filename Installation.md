@@ -26,6 +26,8 @@ Heartbeat plugins may have additional dependencies external to Heartbeat itself.
 
 Post-installation
 =============
+Directly after installing, Heartbeat needs to have its configuration files and optionally service files installed. The `heartbeat-install` helper utility is provided to make this easy. Simply run `heartbeat-install --install-cfg` to install the base configuration. You can see additional options with `heartbeat-install --help`. Until you install the base configuration, Heartbeat will fail to start with a reminder that it needs to be run.
+
 Heartbeat comes with an extremely basic configuration and set of plugins out of the box that you will likely want to customize to your needs. See the instructions on the [configuration page](Configuration).
 
 Heartbeat is packaged with a small collection of plugins which includes but isn't limited to: Pushbullet integration, Dweet.io, gsmartcontrol, LAN and WAN IP monitoring, and others.
