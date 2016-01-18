@@ -16,6 +16,7 @@ Plugins can be enabled individually in the main Heartbeat configuration file.
 * `heartbeat.pluggable.histamine.Listener`: Listens for Heartbeat events sent over the network by the histamine.Sender plugin and forwards them through the local instance.
 * `heartbeat.pluggable.network.WANIp`: Monitors the WAN IP address and sends an event when it changes.
 * `heartbeat.pluggable.network.LANIp`: Monitors the LAN IP address and sends an event when it changes.
+* `heartbeat.pluggable.heartbeat.Heartbeat`: Network heartbeat broadcasting service (formerly a dedicated option).
 
 _Note: Many of these plugins require configuration. Instructions are provided in the plugin source code._
 
