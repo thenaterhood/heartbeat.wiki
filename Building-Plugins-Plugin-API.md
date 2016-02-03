@@ -35,6 +35,28 @@ dict(
 )
 ```
 
+## v3.7.0 and newer _optional_ methods
+_These methods do not interfere with older Heartbeat versions but are not called on older versions._
+
+### get_services
+Plugins can register the existence of services they provide, for the sake of dependency handling (Plugins may register requirements on services, which are observed). By default, this method returns an empty list.
+
+get_services should return a list of strings. These strings are used as identifiers for the services your plugin provides. Plugins need to advertise their requirement on the same service.
+
+You may use human-readable strings or generated strings such as UUIDs, it does not matter. If you would like plugins to be able to require your plugin, you must implement this method.
+
+You may return a service that matches another plugin, __IF__ the service your plugin provides is compatible (Events you generate contain the same payload data, or similar. Additional data is generally fine, but missing data is not). Heartbeat does not care if multiple plugins provide the same service.
+
+### get_required_services
+Plugins can advertise that they require the existence of other services in order to function. This method returns a list of strings.
+
+In order to depend on a service provided by a plugin, implement this method and return a list containing one or more service identifiers that match the plugin you depend on. Note that other plugins may be built that provide one or more of the same services you require, although if built correctly this shouldn't matter.
+
+### requirements_satisfied
+This method accepts a single argument (a list of available services) and should return whether the requirements of your plugin are satisfied.
+
+This method has a default implementation and is therefore _optional_ even if you are dealing with dependencies. You only need to implement this method if you have specific needs, such as allowing one service OR another. By default, this method will only return True if all the requirements you have listed (returned by the get_required_services method) are satisfied.
+
 ## Endnotes
 Your plugin may hold a state, but be aware that Heartbeat handles events asynchronously and therefore may send your plugin events in fast succession.
 
