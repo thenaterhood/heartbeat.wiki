@@ -12,11 +12,13 @@ Plugins can be enabled individually in the main Heartbeat configuration file.
 * `heartbeat.pluggable.dyndns.UrlPull`: Pulls a configurable URL when the WAN IP address changes.
 * `heartbeat.pluggable.histamine.Sender`: Sends a Heartbeat event to the network and allows other Heartbeat servers to receive it.
 * `heartbeat.pluggable.disks.SMARTMonitor`: Runs a SMART check on a configurable list of drives and sends a warning event if one reports back with problems (requires smartctl)
-* `heartbeat.pluggable.heartbeat.Monitor`: Listens for Heartbeats produced by Heartbeat on the network and sends an event if a new one appears or a known one vanishes.
+* `heartbeat.pluggable.heartbeat.Monitor`: (deprecated) Listens for Heartbeats produced by Heartbeat on the network and sends an event if a new one appears or a known one vanishes.
 * `heartbeat.pluggable.histamine.Listener`: Listens for Heartbeat events sent over the network by the histamine.Sender plugin and forwards them through the local instance.
 * `heartbeat.pluggable.network.WANIp`: Monitors the WAN IP address and sends an event when it changes.
 * `heartbeat.pluggable.network.LANIp`: Monitors the LAN IP address and sends an event when it changes.
-* `heartbeat.pluggable.heartbeat.Heartbeat`: Network heartbeat broadcasting service (formerly a dedicated option).
+* `heartbeat.pluggable.heartbeat.Heartbeat`: (deprecated) Network heartbeat broadcasting service (formerly a dedicated option).
+* `heartbeat.pluggable.heartbeat.Pulse`: Network heartbeat broadcast. __NOT__ compatible with the legacy heartbeat plugin.
+* `heartbeat.pluggable.heartbeat.PulseMonitor`: Network heartbeat (Pulse-specific) monitoring service. __NOT__ compatible with the legacy heartbeat plugin.
 * `heartbeat.pluggable.systemd.Service`: Periodic checking if a systemd service is running or has stopped.
 
 _Note: Many of these plugins require configuration. Instructions are provided in the plugin source code._
