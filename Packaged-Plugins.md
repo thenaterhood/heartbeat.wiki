@@ -16,12 +16,12 @@ Plugins can be enabled individually in the main Heartbeat configuration file.
 * `heartbeat.pluggable.histamine.Listener`: Listens for Heartbeat events sent over the network by the histamine.Sender plugin and forwards them through the local instance.
 * `heartbeat.pluggable.network.WANIp`: Monitors the WAN IP address and sends an event when it changes.
 * `heartbeat.pluggable.network.LANIp`: Monitors the LAN IP address and sends an event when it changes.
-* `heartbeat.pluggable.heartbeat.Heartbeat`: (deprecated) Network heartbeat broadcasting service (formerly a dedicated option).
-* `heartbeat.pluggable.heartbeat.Pulse`: Network heartbeat broadcast. __NOT__ compatible with the legacy heartbeat plugin.
-* `heartbeat.pluggable.heartbeat.PulseMonitor`: Network heartbeat (Pulse-specific) monitoring service. __NOT__ compatible with the legacy heartbeat plugin.
+* `heartbeat.pluggable.heartbeat.Heartbeat`: (deprecated) Network heartbeat broadcasting service (formerly a dedicated option). Does not support security.
+* `heartbeat.pluggable.heartbeat.Pulse`: Network heartbeat broadcast. __NOT__ compatible with the legacy heartbeat plugin. Supports encryption and other nice things, but depends on histamine's sender being enabled.
+* `heartbeat.pluggable.heartbeat.PulseMonitor`: Network heartbeat (Pulse-specific) monitoring service. __NOT__ compatible with the legacy heartbeat plugin. Supports encryption and other nice things, but depends on histamine's listener being enabled.
 * `heartbeat.pluggable.systemd.Service`: Periodic checking if a systemd service is running or has stopped.
 
-_Note: Many of these plugins require configuration. Instructions are provided in the plugin source code._
+_Note: Many of these plugins require configuration. Example configurations are commented out in the appropriate config files. If more information is needed, details are also provided in plugin source code._
 
 # Heartbeat v2.5.2 and older (deprecated versions)
 Heartbeat will push Events to notifiers as they happen. They extend from the same interface, and are instantiated when heartbeat starts up. They can be stateful as they will not be destroyed between accepting events (they will not persist between sessions, unless they are built specifically to do so).
